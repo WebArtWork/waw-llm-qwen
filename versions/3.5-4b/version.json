@@ -1,0 +1,5 @@
+{
+  "base": "qwen3.5:4b",
+  "source": "https://huggingface.co/Qwen/Qwen3.5-4B",
+  "weights": "sha256-a9d0a3e1d8c91732a3812becd31f8d4a8ff57414903f226306069f0437e2ac50"
+}
