@@ -14,7 +14,7 @@ if (-not (Test-Path (Join-Path $folder 'version.json'))) {
     exit 1
 }
 if (-not (Get-Command ollama -ErrorAction SilentlyContinue)) {
-    Write-Host 'Ollama is not installed. Get it from https://ollama.com/download, then run this again.'
+    Write-Host 'Ollama is not installed. See the install steps in README.md, then run this again.'
     exit 1
 }
 

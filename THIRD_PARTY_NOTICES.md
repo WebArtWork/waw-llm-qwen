@@ -7,7 +7,7 @@ Alibaba Cloud. The model's name is used only to say what this project is based o
 |---|---|---|---|
 | `waw-llm-qwen:3.5-4b` | [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) | Copyright 2026 Alibaba Cloud | [Apache 2.0](licenses/Qwen3.5-4B-LICENSE.txt) |
 
-## Changes made by waw
+## Changes made by Web Art Work
 
 - New model name, system prompt and context size.
 - The weights are not modified. Setup downloads the quantized build published in the Ollama library.
