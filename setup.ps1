@@ -20,7 +20,7 @@ if (-not (Get-Command ollama -ErrorAction SilentlyContinue)) {
 
 $info = Get-Content (Join-Path $folder 'version.json') -Raw | ConvertFrom-Json
 
-Write-Host "Downloading $($info.base)"
+Write-Host "Downloading $($info.base), about $($info.download)"
 ollama pull $info.base
 if ($LASTEXITCODE -ne 0) { Write-Host 'Download failed.'; exit 1 }
 

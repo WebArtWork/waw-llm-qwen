@@ -1,0 +1,6 @@
+{
+  "base": "qwen4:35b-a3b",
+  "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+  "download": "37 GB",
+  "weights": "sha256-daea797ee6a0390bb39e5326cc8655400d2adaff038a9ef663991723546af1f5"
+}

@@ -1,0 +1,6 @@
+{
+  "base": "qwen3.5:0.8b",
+  "source": "https://huggingface.co/Qwen/Qwen3.5-0.8B",
+  "download": "1.3 GB",
+  "weights": "sha256-889ea3b9143cdc32146c7d530ce5f3d452ec18069086f6f4167ce9ae72a9691f"
+}

@@ -33,7 +33,7 @@ if [ -z "$base" ] || [ -z "$weights" ]; then
     exit 1
 fi
 
-echo "Downloading $base"
+echo "Downloading $base, about $(field download)"
 ollama pull "$base" || { echo "Download failed."; exit 1; }
 
 # Ollama tags can be updated later, so check that these are the weights this version was made for.
