@@ -61,6 +61,7 @@ for (const [name, command, args] of scripts) {
 	});
 }
 
-test('setup.sh creates nothing from half-written settings', { skip: !has('sh') }, (t) => {
+test('setup.sh creates nothing from half-written settings', { skip: windows || !has('sh') }, (t) => {
+	// Git's sh on Windows puts its own awk first.
 	assert.deepEqual(install(t, 'sh', ['setup.sh', VERSION], NOTES, true), { status: 1, created: false });
 });
