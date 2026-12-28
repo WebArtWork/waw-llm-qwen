@@ -62,7 +62,7 @@ NOTES=$notes awk '
         next
     }
     { print }
-' "$folder/Modelfile" > "$settings"
+' "$folder/Modelfile" > "$settings" || { echo "Could not write the settings of $name:$version."; exit 1; }
 
 ollama create "$name:$version" -f "$settings" || { echo "Could not create $name:$version."; exit 1; }
 echo "Done. Start with: ollama run $name:$version"
