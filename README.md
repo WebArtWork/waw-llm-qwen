@@ -153,6 +153,23 @@ To add a version, copy a folder in `versions`, name it after the new base model 
 its `Modelfile` and `version.json`. Take the fingerprint from the model's `FROM` line in
 `ollama show --modelfile <base>`. Check the new model's license and add it to the notices.
 
+## Notes about weaknesses
+
+`versions/<version>/notes.md` holds short notes about mistakes that this version repeats. Setup adds them
+to the end of the model's instructions, so they also work offline. An empty file means no notes.
+
+- One general habit per line, starting with `- `. At most 10 notes and 1,200 characters in a file.
+- For example: `- In a code review, do not report a missing import until you have searched the file for it.`
+- This repository is public: no client code, names or private details.
+- Never copy text from Claude, Codex or another AI service into a note. A person writes or approves each one.
+- Before a new note is merged, run `waw-code --exam` with and without it, and put both results in the
+  pull request. Merge only if the result is better, or the same with fewer false alarms.
+- A new version starts with an empty file. Try the old notes one by one and keep only those that help.
+
+How work is done in general belongs to the skills and rules of
+[wawCode](https://github.com/WebArtWork/waw-code-cli), not here. To check the files and the setup scripts
+(Node.js 24): `node --test`.
+
 ## License
 
 The files made by Web Art Work are under the [MIT License](LICENSE). The base models keep their own

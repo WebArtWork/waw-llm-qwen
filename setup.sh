@@ -50,5 +50,19 @@ case $modelfile in
         ;;
 esac
 
-ollama create "$name:$version" -f "$folder/Modelfile" || { echo "Could not create $name:$version."; exit 1; }
+# The notes about this version's weaknesses go to the end of its system prompt, after a line that wawCode looks for.
+settings=$(mktemp) || exit 1
+trap 'rm -f "$settings"' EXIT
+notes=$(tr -d '\r' < "$folder/notes.md" 2>/dev/null | grep '^- ')
+# Read by awk from the environment, so a backslash in a note stays as it is.
+NOTES=$notes awk '
+    { sub(/\r$/, "") }
+    ENVIRON["NOTES"] != "" && /^SYSTEM """/ && /"""$/ {
+        print substr($0, 1, length($0) - 3) "\n\nKnown weaknesses of this version:\n" ENVIRON["NOTES"] "\"\"\""
+        next
+    }
+    { print }
+' "$folder/Modelfile" > "$settings"
+
+ollama create "$name:$version" -f "$settings" || { echo "Could not create $name:$version."; exit 1; }
 echo "Done. Start with: ollama run $name:$version"

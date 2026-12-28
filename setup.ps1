@@ -37,7 +37,23 @@ if ($modelfile.Contains($info.weights)) {
     exit 1
 }
 
-ollama create $name -f (Join-Path $folder 'Modelfile')
-if ($LASTEXITCODE -ne 0) { Write-Host "Could not create $name."; exit 1 }
+# The notes about this version's weaknesses go to the end of its system prompt, after a line that wawCode looks for.
+# Read and written as UTF-8 by .NET: Windows PowerShell would take another encoding.
+$settings = [IO.File]::ReadAllText((Join-Path $folder 'Modelfile')).Replace("`r`n", "`n").TrimEnd()
+$notesFile = Join-Path $folder 'notes.md'
+$notes = @()
+if (Test-Path $notesFile) { $notes = @([IO.File]::ReadAllText($notesFile) -split "`r?`n" | Where-Object { $_.StartsWith('- ') }) }
+if ($notes.Count -gt 0 -and $settings.EndsWith('"""')) {
+    $settings = $settings.Substring(0, $settings.Length - 3) + "`n`nKnown weaknesses of this version:`n" + ($notes -join "`n") + '"""'
+}
+$settingsFile = [IO.Path]::GetTempFileName()
+try {
+    [IO.File]::WriteAllText($settingsFile, $settings + "`n")
+    ollama create $name -f $settingsFile
+    $created = $LASTEXITCODE -eq 0
+} finally {
+    Remove-Item $settingsFile -Force
+}
+if (-not $created) { Write-Host "Could not create $name."; exit 1 }
 
 Write-Host "Done. Start with: ollama run $name"
